@@ -2,11 +2,10 @@
 
 **Final project of my Data Engineering training.** I designed a data warehouse for the international comparison of Data jobs (data engineer, data analyst, data scientist).
 
-It answers three questions people ask when they look at this job market:
+It answers two business questions:
 
-- **Which tools** should I master for each job?
-- **What level of experience** do employers look for?
-- **What salary** can I expect, by seniority and by country?
+- **Which tools are most in demand** for each job category?
+- **How does the salary in USD vary** by seniority and by country?
 
 The answers come from several sources, and each one has its own format, so they cannot be compared directly. This project collects them, cleans them and organises them in a dimensional model that is ready for analysis.
 
