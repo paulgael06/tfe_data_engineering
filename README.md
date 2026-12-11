@@ -8,7 +8,7 @@ It answers three questions people ask when they look at this job market:
 - **What level of experience** do employers look for?
 - **What salary** can I expect, by seniority and by country?
 
-The answers come from several sources, and each one has its own format, so they cannot be compared directly. This project collects them, cleans them and organises them in a dimensional model that is ready for analysis in Power BI.
+The answers come from several sources, and each one has its own format, so they cannot be compared directly. This project collects them, cleans them and organises them in a dimensional model that is ready for analysis.
 
 ## Architecture
 
@@ -22,7 +22,7 @@ flowchart LR
     A4[Kaggle CSV<br/>salaries] --> B
     B --> S[(TFE_Silver<br/>cleaned data)]
     S --> G[(TFE_Gold<br/>star schema)]
-    G --> P[Power BI<br/>views]
+    G --> P[Analysis<br/>views]
     O{{Prefect<br/>daily and weekly flows}} -.-> B
     O -.-> S
     O -.-> G
@@ -32,7 +32,7 @@ flowchart LR
 |---|---|
 | **Bronze** | Raw data, stored as received. It is append-only: rows are never updated or deleted. |
 | **Silver** | Cleaning and transformation: deduplication, ISO country codes, skills extraction, salaries converted to USD. |
-| **Gold** | Dimensional model: fact tables `fact_job` and `fact_salary`, dimensions (date, country, company, job, junk dimension), a skills bridge table and a load log (`etl_load_log`). |
+| **Gold** | Dimensional model: fact tables `fact_job` and `fact_salary`, dimensions (date, country, company, job, junk dimension), and a skills bridge table. |
 
 ## Key figures
 
@@ -44,15 +44,15 @@ flowchart LR
 
 - **Two load modes**
   - `full`: rebuilds everything, for the first load or after an incident.
-  - `incremental`: processes only new or modified offers. It uses a watermark and stable identifiers, with no duplicates, in one transaction.
+  - `incremental`: processes only the new data, with no duplicates.
 - **Orchestration with Prefect 3**: a daily flow (offers) and a weekly flow (countries and exchange rates), with automatic retries and run history.
 - **Data quality checks** on the Gold layer (`05_gold_validation.sql`).
-- **Power BI views** that answer the two business questions (`06_gold_views.sql`).
+- **SQL views** that answer the two business questions (`06_gold_views.sql`).
 - **No secrets in the code**: the API key and the SQL Server name are read from environment variables.
 
 ## Tech stack
 
-Python · pandas · SQLAlchemy · pyodbc · SQL Server (T-SQL) · Prefect 3 · REST APIs · Power BI
+Python · pandas · SQLAlchemy · pyodbc · SQL Server · Prefect 3 · REST APIs
 
 ## Project structure
 
@@ -71,7 +71,7 @@ scripts/
 ├── 04_gold_chargement.py                # Gold: full load
 ├── 04b_gold_chargement_incremental.py   # Gold: incremental load
 ├── 05_gold_validation.sql               # Gold: quality checks
-├── 06_gold_views.sql                    # Gold: Power BI views
+├── 06_gold_views.sql                    # Gold: analysis views
 ├── 07_run_pipeline.py                   # Orchestration in a single command
 ├── 08_prefect_flow.py                   # Orchestration with Prefect (schedules, retries)
 └── data/                                # Kaggle CSV goes here (not versioned)
@@ -126,4 +126,4 @@ The data itself is not included in this repository.
 
 ## Author
 
-**Paul Gael**, Junior Data Engineer based in Brussels. [LinkedIn](https://www.linkedin.com/in/paul-nkomngog-633aa4390/)
+**Paul Nkomngog**, Junior Data Engineer based in Brussels. [LinkedIn](https://www.linkedin.com/in/paul-nkomngog-633aa4390/)
